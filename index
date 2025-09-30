@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebQuest: Género y Accesibilidad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .screen { display: none; }
+        .screen.active { display: block; }
+
+        /* Estilos para el efecto de la tarjeta */
+        .card-container { perspective: 1500px; }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        .card-container:hover .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .card-back { transform: rotateY(180deg); }
+        
+        /* Estilos del modal y animaciones */
+        .modal { transition: opacity 0.3s ease; }
+        .modal-content { transition: transform 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .screen.active { animation: fadeIn 0.5s ease-in-out; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-amber-400 to-orange-600 p-2 sm:p-4 md:p-6">
+
+    <div id="app-container" class="w-full max-w-4xl mx-auto bg-white shadow-2xl rounded-xl overflow-hidden my-4">
+
+        <!-- Pantalla 1: Bienvenida -->
+        <div id="screen-welcome" class="screen active p-8 text-center bg-gradient-to-br from-blue-50 to-indigo-100">
+            <img src="https://i.imgur.com/jrW2403.png" alt="Logo ANSV" class="mx-auto h-24 w-auto mb-5">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800">Género y Accesibilidad en la Seguridad Vial</h1>
+            <p class="text-gray-600 mt-3 max-w-2xl mx-auto">Embárcate en una misión para rediseñar nuestras calles con una mirada inclusiva. Descubre cómo el género y la accesibilidad son claves para construir un futuro vial seguro para todas las personas.</p>
+            <button onclick="showScreen('screen-summary')" class="mt-8 bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-700 transition-all shadow-lg transform hover:scale-105">
+                Iniciar Misión
+            </button>
+        </div>
+
+        <!-- Pantalla 2: Resumen de Secciones -->
+        <div id="screen-summary" class="screen p-6 md:p-8">
+            <h2 class="text-2xl md:text-3xl font-bold text-center text-blue-800 mb-2">Tu Ruta de Exploración</h2>
+            <p class="text-center text-gray-600 mb-8">¡Misión aceptada! Tu viaje se compone de estas etapas clave. Cada tarjeta es un portal a una nueva fase de descubrimiento. Pasa el cursor sobre ellas para revelar tu próximo objetivo.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Tarjetas principales -->
+                <div class="card-container h-56"><div class="card-inner shadow-lg rounded-lg">
+                    <div class="card-front bg-blue-100 text-blue-800"><i data-lucide="search" class="w-12 h-12 mb-2"></i><h3 class="text-xl font-bold">Introducción</h3></div>
+                    <div class="card-back bg-blue-800 text-white"><p class="text-sm px-2">Define el porqué de esta misión y los conceptos clave que te guiarán.</p><button onclick="showScreen('screen-intro-detail')" class="mt-4 bg-white text-blue-800 font-bold py-2 px-4 rounded-full text-2xl">+</button></div>
+                </div></div>
+                <div class="card-container h-56"><div class="card-inner shadow-lg rounded-lg">
+                    <div class="card-front bg-green-100 text-green-800"><i data-lucide="target" class="w-12 h-12 mb-2"></i><h3 class="text-xl font-bold">Tarea</h3></div>
+                    <div class="card-back bg-green-800 text-white"><p class="text-sm px-2">Conoce el objetivo final: tu propuesta de intervención para un entorno real.</p><button onclick="showScreen('screen-task-detail')" class="mt-4 bg-white text-green-800 font-bold py-2 px-4 rounded-full text-2xl">+</button></div>
+                </div></div>
+                <div class="card-container h-56"><div class="card-inner shadow-lg rounded-lg">
+                    <div class="card-front bg-amber-100 text-amber-800"><i data-lucide="wrench" class="w-12 h-12 mb-2"></i><h3 class="text-xl font-bold">Proceso</h3></div>
+                    <div class="card-back bg-amber-800 text-white"><p class="text-sm px-2">Aquí construirás tu conocimiento paso a paso, reflexionando y registrando tus ideas.</p><button onclick="showScreen('screen-process-intro')" class="mt-4 bg-white text-amber-800 font-bold py-2 px-4 rounded-full text-2xl">+</button></div>
+                </div></div>
+                <div class="card-container h-56"><div class="card-inner shadow-lg rounded-lg">
+                    <div class="card-front bg-sky-100 text-sky-800"><i data-lucide="book-open-check" class="w-12 h-12 mb-2"></i><h3 class="text-xl font-bold">Recursos</h3></div>
+                    <div class="card-back bg-sky-800 text-white"><p class="text-sm px-2">Tu caja de herramientas: todos los documentos y enlaces en un solo lugar.</p><button onclick="showScreen('screen-resources')" class="mt-4 bg-white text-sky-800 font-bold py-2 px-4 rounded-full text-2xl">+</button></div>
+                </div></div>
+                <div class="card-container h-56"><div class="card-inner shadow-lg rounded-lg">
+                    <div class="card-front bg-teal-100 text-teal-800"><i data-lucide="clipboard-check" class="w-12 h-12 mb-2"></i><h3 class="text-xl font-bold">Evaluación</h3></div>
+                    <div class="card-back bg-teal-800 text-white"><p class="text-sm px-2">Autoevalúa tu propuesta final con la matriz interactiva.</p><button onclick="showScreen('screen-evaluation-detail')" class="mt-4 bg-white text-teal-800 font-bold py-2 px-4 rounded-full text-2xl">+</button></div>
+                </div></div>
+                <div class="card-container h-56"><div class="card-inner shadow-lg rounded-lg">
+                    <div class="card-front bg-purple-100 text-purple-800"><i data-lucide="award" class="w-12 h-12 mb-2"></i><h3 class="text-xl font-bold">Conclusión</h3></div>
+                    <div class="card-back bg-purple-800 text-white"><p class="text-sm px-2">Cierra tu proyecto con herramientas poderosas y una visión clara para el futuro.</p><button onclick="showScreen('screen-conclusion-detail')" class="mt-4 bg-white text-purple-800 font-bold py-2 px-4 rounded-full text-2xl">+</button></div>
+                </div></div>
+            </div>
+        </div>
+        
+        <!-- Pantallas de Detalle (Intro, Tarea, Evaluación, Conclusión) -->
+        <div id="screen-intro-detail" class="screen p-6 md:p-8"><h2 class="text-2xl font-bold text-blue-800 mb-4 flex items-center"><i data-lucide="search" class="w-8 h-8 mr-3"></i>Introducción</h2><p class="text-gray-700 leading-relaxed mb-4">En la movilidad cotidiana, hombres y mujeres no se mueven igual, no enfrentan los mismos riesgos ni tienen las mismas oportunidades. Esta WebQuest te invita a reconocer cómo los estereotipos de género y las desigualdades estructurales se manifiestan en la seguridad vial. Tu misión será investigar, analizar y proponer acciones que integren el enfoque de género en entornos reales.</p><h3 class="text-xl font-bold text-blue-800 mb-3">🎯 Objetivo</h3><p class="text-gray-700 leading-relaxed">Diseñar estrategias de movilidad inclusiva que consideren las diferencias en el desplazamiento de las personas según su género, edad y condición de movilidad.</p><button onclick="showScreen('screen-summary')" class="mt-8 text-blue-600 font-semibold hover:underline flex items-center"><i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i>Volver al Resumen</button></div>
+        <div id="screen-task-detail" class="screen p-6 md:p-8"><h2 class="text-2xl font-bold text-green-800 mb-4 flex items-center"><i data-lucide="target" class="w-8 h-8 mr-3"></i>Tu Tarea</h2><p class="text-gray-700 leading-relaxed bg-green-50 p-4 rounded-lg border-l-4 border-green-500">Desarrollarás una propuesta de intervención en seguridad vial con enfoque de género, aplicada a un entorno real (tu barrio, empresa o municipio). Esta propuesta deberá considerar al menos una problemática diferencial evidenciada con datos, y proponer acciones pedagógicas, de comunicación o de infraestructura que promuevan una movilidad segura para mujeres, niñas y otros grupos históricamente invisibilizados.</p><button onclick="showScreen('screen-summary')" class="mt-8 text-blue-600 font-semibold hover:underline flex items-center"><i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i>Volver al Resumen</button></div>
+        
+        <div id="screen-evaluation-detail" class="screen p-6 md:p-8">
+            <h2 class="text-2xl font-bold text-teal-800 mb-4 flex items-center"><i data-lucide="clipboard-check" class="w-8 h-8 mr-3"></i>Autoevaluación del Proyecto</h2>
+            <p class="text-gray-700 leading-relaxed mb-6">Usa esta matriz interactiva para autoevaluar tu propuesta. Selecciona el nivel que consideras que tu proyecto alcanza en cada criterio para ver tu puntaje potencial.</p>
+            <div class="space-y-4">
+                <!-- Criterio 1 -->
+                <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-bold text-gray-800">Personas impactadas</h3>
+                            <p class="text-sm text-gray-600">Número y diversidad de personas que se beneficiarán.</p>
+                        </div>
+                        <span class="font-bold text-teal-600 text-lg">10 pts</span>
+                    </div>
+                    <div class="mt-3">
+                        <select class="eval-criteria w-full p-2 border rounded-md bg-white focus:ring-teal-500 focus:border-teal-500">
+                            <option value="0">0 pts: No lo especifica</option>
+                            <option value="3">3 pts: Menos de 30</option>
+                            <option value="7">7 pts: 30–100</option>
+                            <option value="10">10 pts: Más de 100</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Criterio 2 -->
+                <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                     <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-bold text-gray-800">Inclusión del enfoque de género</h3>
+                            <p class="text-sm text-gray-600">Enfoque en equidad, empoderamiento femenino, etc.</p>
+                        </div>
+                        <span class="font-bold text-teal-600 text-lg">10 pts</span>
+                    </div>
+                    <div class="mt-3">
+                         <select class="eval-criteria w-full p-2 border rounded-md bg-white focus:ring-teal-500 focus:border-teal-500">
+                            <option value="0">0 pts: Ausente</option>
+                            <option value="3">3 pts: Mención superficial</option>
+                            <option value="7">7 pts: Incorporación parcial</option>
+                            <option value="10">10 pts: Integración transversal</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Criterio 3 -->
+                <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-bold text-gray-800">Impacto del proyecto propuesto</h3>
+                            <p class="text-sm text-gray-600">Claridad, pertinencia y potencial transformador.</p>
+                        </div>
+                        <span class="font-bold text-teal-600 text-lg">15 pts</span>
+                    </div>
+                    <div class="mt-3">
+                        <select class="eval-criteria w-full p-2 border rounded-md bg-white focus:ring-teal-500 focus:border-teal-500">
+                            <option value="0">0 pts: Poco claro</option>
+                            <option value="5">5 pts: Idea con potencial</option>
+                            <option value="10">10 pts: Coherente</option>
+                            <option value="15">15 pts: Transformador y realista</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Criterio 4 -->
+                <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-bold text-gray-800">Impacto a actores vulnerables</h3>
+                            <p class="text-sm text-gray-600">Foco en NNA, personas mayores, peatones, etc.</p>
+                        </div>
+                        <span class="font-bold text-teal-600 text-lg">10 pts</span>
+                    </div>
+                    <div class="mt-3">
+                        <select class="eval-criteria w-full p-2 border rounded-md bg-white focus:ring-teal-500 focus:border-teal-500">
+                            <option value="0">0 pts: No considerados</option>
+                            <option value="3">3 pts: Mención</option>
+                            <option value="7">7 pts: Acción concreta</option>
+                            <option value="10">10 pts: Foco central</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Criterio 5 -->
+                <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-bold text-gray-800">Articulación con grupos de valor</h3>
+                            <p class="text-sm text-gray-600">Vinculación con motociclistas, transportadores, etc.</p>
+                        </div>
+                        <span class="font-bold text-teal-600 text-lg">5 pts</span>
+                    </div>
+                    <div class="mt-3">
+                        <select class="eval-criteria w-full p-2 border rounded-md bg-white focus:ring-teal-500 focus:border-teal-500">
+                            <option value="0">0 pts: Ausente</option>
+                            <option value="2">2 pts: Referencia</option>
+                            <option value="4">4 pts: Participación parcial</option>
+                            <option value="5">5 pts: Participación activa</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Criterio 6 -->
+                <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-bold text-gray-800">Inclusión de población diferencial</h3>
+                            <p class="text-sm text-gray-600">Poblaciones LGBTIQ+, grupos étnicos, migrantes, etc.</p>
+                        </div>
+                        <span class="font-bold text-teal-600 text-lg">5 pts</span>
+                    </div>
+                    <div class="mt-3">
+                        <select class="eval-criteria w-full p-2 border rounded-md bg-white focus:ring-teal-500 focus:border-teal-500">
+                            <option value="0">0 pts: No aplicable</option>
+                            <option value="2">2 pts: Mención</option>
+                            <option value="4">4 pts: Actividades específicas</option>
+                            <option value="5">5 pts: Enfoque estructural</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center bg-teal-50 p-6 rounded-lg">
+                <h3 class="text-xl font-bold text-gray-800">Puntaje Total de Autoevaluación</h3>
+                <p class="text-5xl font-extrabold text-teal-600 mt-2">
+                    <span id="current-score">0</span> / 55
+                </p>
+            </div>
+
+            <button onclick="showScreen('screen-summary')" class="mt-8 text-blue-600 font-semibold hover:underline flex items-center"><i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i>Volver al Resumen</button>
+        </div>
+        
+        <div id="screen-conclusion-detail" class="screen p-6 md:p-8"><h2 class="text-2xl font-bold text-purple-800 mb-6 flex items-center"><i data-lucide="award" class="w-8 h-8 mr-3"></i>Conclusión y Próximos Pasos</h2><div class="grid md:grid-cols-2 gap-6"><div class="bg-purple-50 p-6 rounded-lg border border-purple-200"><h3 class="text-lg font-semibold text-gray-800 mb-2">Asistente de IA para tu Proyecto</h3><p class="text-gray-700 mb-4 text-sm">Ahora que has reflexionado, usa esta herramienta para dar forma final a tu propuesta. Te ayudará a estructurar, redactar y fortalecer tus ideas.</p><a href="https://sites.google.com/view/asistenteparaelproyectoensv/inicio?read_current=1" target="_blank" class="inline-block bg-purple-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-purple-700 transition-colors shadow-md text-sm">Acceder al Asistente</a></div><div class="bg-purple-50 p-6 rounded-lg border border-purple-200"><h3 class="text-lg font-semibold text-gray-800 mb-2">Video Inspirador</h3><div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden shadow-lg"><iframe src="https://www.youtube.com/embed/XK7RmkKjhgU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="w-full h-full"></iframe></div></div></div><button onclick="showScreen('screen-summary')" class="mt-10 text-blue-600 font-semibold hover:underline flex items-center"><i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i>Volver al Resumen</button></div>
+        
+        <!-- Pantalla de Recursos -->
+        <div id="screen-resources" class="screen p-6 md:p-8">
+            <h2 class="text-2xl font-bold text-sky-800 mb-2 flex items-center"><i data-lucide="book-open-check" class="w-8 h-8 mr-3"></i>Centro de Recursos</h2>
+            <p class="text-gray-600 mb-8">Aquí tienes todos los materiales para tu investigación, organizados para un fácil acceso.</p>
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-lg font-bold text-gray-700 mb-3 flex items-center"><i data-lucide="scale" class="w-5 h-5 mr-2 text-sky-700"></i>Normatividad</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=34054" target="_blank" class="flex items-center bg-gray-100 p-3 rounded-lg hover:bg-sky-100 transition-colors"><i data-lucide="file-text" class="w-8 h-8 mr-3 text-sky-600"></i><div><p class="font-semibold text-gray-800 text-sm">Ley 1257 de 2008</p></div></a>
+                        <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=189806" target="_blank" class="flex items-center bg-gray-100 p-3 rounded-lg hover:bg-sky-100 transition-colors"><i data-lucide="file-text" class="w-8 h-8 mr-3 text-sky-600"></i><div><p class="font-semibold text-gray-800 text-sm">Ley 2221 de 2022</p></div></a>
+                        <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=52081" target="_blank" class="flex items-center bg-gray-100 p-3 rounded-lg hover:bg-sky-100 transition-colors"><i data-lucide="file-text" class="w-8 h-8 mr-3 text-sky-600"></i><div><p class="font-semibold text-gray-800 text-sm">Ley 1620 de 2013</p></div></a>
+                        <a href="https://colaboracion.dnp.gov.co/cdt/Conpes/Econ%C3%B3micos/4080.pdf" target="_blank" class="flex items-center bg-gray-100 p-3 rounded-lg hover:bg-sky-100 transition-colors"><i data-lucide="file-text" class="w-8 h-8 mr-3 text-sky-600"></i><div><p class="font-semibold text-gray-800 text-sm">CONPES 4080</p></div></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-gray-700 mb-3 flex items-center"><i data-lucide="book-marked" class="w-5 h-5 mr-2 text-sky-700"></i>Glosario y Conceptos Clave</h3>
+                    <a href="https://trainingcentre.unwomen.org/mod/glossary/view.php?id=150&mode=letter&lang=es" target="_blank" class="flex items-center w-full bg-gray-100 p-4 rounded-lg hover:bg-sky-100 transition-colors"><i data-lucide="book" class="w-6 h-6 mr-4 text-sky-600"></i><div><p class="font-semibold text-gray-800">Glosario de Género</p><p class="text-sm text-gray-500">UN Women Training Centre</p></div></a>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-gray-700 mb-3 flex items-center"><i data-lucide="bar-chart-3" class="w-5 h-5 mr-2 text-sky-700"></i>Estadísticas y Datos</h3>
+                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <a href="https://ansv.gov.co/es/observatorio/estad%C3%ADsticas/historico-victimas" target="_blank" class="flex items-center bg-gray-100 p-3 rounded-lg hover:bg-sky-100 transition-colors"><i data-lucide="users" class="w-8 h-8 mr-3 text-sky-600"></i><div><p class="font-semibold text-gray-800 text-sm">Histórico de Víctimas</p><p class="text-xs text-gray-500">Filtrar por sexo</p></div></a>
+                        <a href="https://ansv.gov.co/es/observatorio/estad%C3%ADsticas/analisis-dinamico-de-victimas-fatales-y-lesionados-en-ninos-ninas-y" target="_blank" class="flex items-center bg-gray-100 p-3 rounded-lg hover:bg-sky-100 transition-colors"><i data-lucide="baby" class="w-8 h-8 mr-3 text-sky-600"></i><div><p class="font-semibold text-gray-800 text-sm">Datos de Niños, Niñas y Adolescentes</p></div></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-gray-700 mb-3 flex items-center"><i data-lucide="library" class="w-5 h-5 mr-2 text-sky-700"></i>Informes y Otros Recursos</h3>
+                     <div class="space-y-3">
+                        <a href="https://www.oisevi.org/sites/default/files/pdf/OISEVI_GENERO_WEB.pdf" target="_blank" class="flex items-center w-full bg-gray-100 p-3 rounded-lg hover:bg-sky-100 transition-colors text-sm"><i data-lucide="file-check-2" class="w-6 h-6 mr-3 text-sky-600 flex-shrink-0"></i><span>Informe OISEVI: Perspectiva de Género</span></a>
+                        <a href="https://ansv.gov.co/es/agencia/agencia-con-enfoque-diferencial-y-de-genero" target="_blank" class="flex items-center w-full bg-gray-100 p-3 rounded-lg hover:bg-sky-100 transition-colors text-sm"><i data-lucide="file-check-2" class="w-6 h-6 mr-3 text-sky-600 flex-shrink-0"></i><span>Enfoque Diferencial y de Género ANSV</span></a>
+                        <a href="https://ansv.gov.co/es/escuela/9759" target="_blank" class="flex items-center w-full bg-gray-100 p-3 rounded-lg hover:bg-sky-100 transition-colors text-sm"><i data-lucide="file-check-2" class="w-6 h-6 mr-3 text-sky-600 flex-shrink-0"></i><span>Movilidad Segura, un Asunto de Inclusión</span></a>
+                        <a href="https://www.unwomen.org/sites/default/files/Headquarters/Attachments/Sections/Library/Publications/2019/Progress-of-the-worlds-women-2019-2020-es.pdf" target="_blank" class="flex items-center w-full bg-gray-100 p-3 rounded-lg hover:bg-sky-100 transition-colors text-sm"><i data-lucide="file-check-2" class="w-6 h-6 mr-3 text-sky-600 flex-shrink-0"></i><span>El Progreso de las Mujeres en el Mundo</span></a>
+                        <a href="https://www.un.org/esa/socdev/enable/documents/tccconvs.pdf" target="_blank" class="flex items-center w-full bg-gray-100 p-3 rounded-lg hover:bg-sky-100 transition-colors text-sm"><i data-lucide="file-check-2" class="w-6 h-6 mr-3 text-sky-600 flex-shrink-0"></i><span>Convención Derechos Personas con Discapacidad</span></a>
+                        <a href="https://www.worldbank.org/en/topic/transport/brief/closing-gender-gaps-in-transport" target="_blank" class="flex items-center w-full bg-gray-100 p-3 rounded-lg hover:bg-sky-100 transition-colors text-sm"><i data-lucide="file-check-2" class="w-6 h-6 mr-3 text-sky-600 flex-shrink-0"></i><span>Cerrando Brechas de Género en Transporte (Banco Mundial)</span></a>
+                        <a href="https://movidana.org/wp-content/uploads/2023/01/Manual-de-replicabilidad-urbanismo-tactico-CAF.pdf" target="_blank" class="flex items-center w-full bg-gray-100 p-3 rounded-lg hover:bg-sky-100 transition-colors text-sm"><i data-lucide="file-check-2" class="w-6 h-6 mr-3 text-sky-600 flex-shrink-0"></i><span>Manual de Urbanismo Táctico CAF</span></a>
+                    </div>
+                </div>
+            </div>
+            <button onclick="showScreen('screen-summary')" class="mt-10 text-blue-600 font-semibold hover:underline flex items-center"><i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i>Volver al Resumen</button>
+        </div>
+
+        <!-- Pantallas del Proceso -->
+        <div id="screen-process-intro" class="screen p-6 md:p-8"><h2 class="text-2xl font-bold text-amber-800 mb-4 flex items-center"><i data-lucide="wrench" class="w-8 h-8 mr-3"></i>Proceso: Construye tu Propuesta</h2><p class="text-gray-600 mb-6">Has llegado al núcleo de tu misión: la construcción. Aquí, tus ideas tomarán forma. A través de 5 pasos guiados, pasarás de la teoría a la práctica, investigando, reflexionando y registrando tus hallazgos. ¡Es hora de construir!</p><div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-lg"><h3 class="font-bold text-amber-900">Tu viaje se divide en 3 momentos clave:</h3><ol class="list-decimal list-inside mt-2 text-amber-800 text-sm space-y-1"><li><b>Fundamentación:</b> Comprenderás los conceptos esenciales.</li><li><b>Análisis del Contexto:</b> Observarás tu entorno con nuevos ojos.</li><li><b>Hacia la Propuesta:</b> Empezarás a diseñar soluciones reales.</li></ol></div><div class="flex justify-between mt-8"><button onclick="showScreen('screen-summary')" class="text-blue-600 font-semibold hover:underline flex items-center"><i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i>Volver</button><button onclick="showScreen('screen-process-step1')" class="bg-amber-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-amber-700 transition-colors">Comenzar Proceso</button></div></div>
+        
+        <!-- Pasos del Proceso (1-5) -->
+        <div id="screen-process-step1" class="screen p-6 md:p-8">
+            <div class="mb-4"><span class="text-sm font-bold text-amber-600">PASO 1 de 5</span><h2 class="text-2xl font-bold text-gray-800">Comprende el Enfoque de Género</h2></div>
+            <p class="mb-4 text-gray-600">Todo gran viaje comienza con un mapa. En este primer paso, construiremos nuestro mapa conceptual. Explora los siguientes recursos para entender qué es el enfoque de género y cómo se conecta con la forma en que nos movemos.</p>
+            <div class="mb-6 p-4 bg-amber-50 rounded-lg">
+                <h4 class="font-bold text-amber-900 mb-2">Recursos Clave para este Paso:</h4>
+                <div class="space-y-2">
+                    <a href="https://trainingcentre.unwomen.org/mod/glossary/view.php?id=150&mode=letter&lang=es" target="_blank" class="flex items-center text-sm text-blue-700 hover:underline"><i data-lucide="book" class="w-4 h-4 mr-2"></i>Glosario de Género (UN Women)</a>
+                    <a href="https://www.oisevi.org/sites/default/files/pdf/OISEVI_GENERO_WEB.pdf" target="_blank" class="flex items-center text-sm text-blue-700 hover:underline"><i data-lucide="file-check-2" class="w-4 h-4 mr-2"></i>Informe OISEVI: Perspectiva de Género</a>
+                </div>
+            </div>
+            <div class="bg-gray-50 p-4 rounded-lg"><label for="reflexion1" class="font-semibold text-sm block mb-2 flex items-center"><i data-lucide="brain-circuit" class="w-5 h-5 mr-2 text-amber-700"></i>Tu Reflexión:</label><textarea id="reflexion1" rows="4" class="w-full p-2 border rounded-md text-sm" placeholder="¿Qué roles de género influyen en cómo se mueve una persona en tu comunidad?"></textarea><button onclick="openModal('modal1')" class="mt-3 bg-amber-600 text-white text-sm font-bold py-2 px-4 rounded-lg hover:bg-amber-700 transition-colors flex items-center"><i data-lucide="message-circle" class="w-4 h-4 mr-2"></i>Discutir con IA</button></div>
+            <div class="flex justify-between mt-8"><button onclick="showScreen('screen-process-intro')" class="text-blue-600 font-semibold hover:underline">Anterior</button><button onclick="showScreen('screen-process-step2')" class="bg-amber-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-amber-700">Siguiente</button></div>
+        </div>
+
+        <div id="screen-process-step2" class="screen p-6 md:p-8">
+            <div class="mb-4"><span class="text-sm font-bold text-amber-600">PASO 2 de 5</span><h2 class="text-2xl font-bold text-gray-800">Identifica Desigualdades en la Vía</h2></div>
+            <p class="mb-4 text-gray-600">Con los conceptos claros, es hora de ser detective en tu entorno. Observa las calles y el comportamiento de las personas. Los siguientes documentos te darán pistas sobre qué buscar.</p>
+            <div class="mb-6 p-4 bg-amber-50 rounded-lg">
+                <h4 class="font-bold text-amber-900 mb-2">Recursos Clave para este Paso:</h4>
+                <div class="space-y-2">
+                    <a href="https://ansv.gov.co/es/escuela/9759" target="_blank" class="flex items-center text-sm text-blue-700 hover:underline"><i data-lucide="file-check-2" class="w-4 h-4 mr-2"></i>Movilidad Segura, un Asunto de Inclusión</a>
+                    <a href="https://www.un.org/esa/socdev/enable/documents/tccconvs.pdf" target="_blank" class="flex items-center text-sm text-blue-700 hover:underline"><i data-lucide="file-check-2" class="w-4 h-4 mr-2"></i>Convención Derechos Personas con Discapacidad</a>
+                </div>
+            </div>
+            <div class="bg-gray-50 p-4 rounded-lg"><label for="reflexion2" class="font-semibold text-sm block mb-2 flex items-center"><i data-lucide="brain-circuit" class="w-5 h-5 mr-2 text-amber-700"></i>Tu Reflexión:</label><textarea id="reflexion2" rows="4" class="w-full p-2 border rounded-md text-sm" placeholder="¿Qué comportamientos de riesgo se refuerzan en tu contexto por estereotipos de género?"></textarea><button onclick="openModal('modal2')" class="mt-3 bg-amber-600 text-white text-sm font-bold py-2 px-4 rounded-lg hover:bg-amber-700 transition-colors flex items-center"><i data-lucide="message-circle" class="w-4 h-4 mr-2"></i>Discutir con IA</button></div>
+            <div class="flex justify-between mt-8"><button onclick="showScreen('screen-process-step1')" class="text-blue-600 font-semibold hover:underline">Anterior</button><button onclick="showScreen('screen-process-step3')" class="bg-amber-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-amber-700">Siguiente</button></div>
+        </div>
+        
+        <div id="screen-process-step3" class="screen p-6 md:p-8">
+            <div class="mb-4"><span class="text-sm font-bold text-amber-600">PASO 3 de 5</span><h2 class="text-2xl font-bold text-gray-800">Analiza los Datos de Siniestralidad</h2></div>
+            <p class="mb-4 text-gray-600">Los números cuentan historias. Es momento de sumergirse en las estadísticas para encontrar la evidencia que respalde tus observaciones.</p>
+            <div class="mb-6 p-4 bg-amber-50 rounded-lg">
+                <h4 class="font-bold text-amber-900 mb-2">Recursos Clave para este Paso:</h4>
+                <div class="space-y-2">
+                    <a href="https://ansv.gov.co/es/observatorio/estad%C3%ADsticas/historico-victimas" target="_blank" class="flex items-center text-sm text-blue-700 hover:underline"><i data-lucide="users" class="w-4 h-4 mr-2"></i>Histórico de Víctimas (Filtrar por sexo)</a>
+                    <a href="https://ansv.gov.co/es/observatorio/estad%C3%ADsticas/analisis-dinamico-de-victimas-fatales-y-lesionados-en-ninos-ninas-y" target="_blank" class="flex items-center text-sm text-blue-700 hover:underline"><i data-lucide="baby" class="w-4 h-4 mr-2"></i>Datos de Niños, Niñas y Adolescentes</a>
+                </div>
+            </div>
+            <div class="bg-gray-50 p-4 rounded-lg"><label for="reflexion3" class="font-semibold text-sm block mb-2 flex items-center"><i data-lucide="brain-circuit" class="w-5 h-5 mr-2 text-amber-700"></i>Tu Reflexión:</label><textarea id="reflexion3" rows="4" class="w-full p-2 border rounded-md text-sm" placeholder="¿Qué patrones encuentras en los datos? ¿Qué grupo está más expuesto y por qué crees que es así?"></textarea><button onclick="openModal('modal3')" class="mt-3 bg-amber-600 text-white text-sm font-bold py-2 px-4 rounded-lg hover:bg-amber-700 transition-colors flex items-center"><i data-lucide="message-circle" class="w-4 h-4 mr-2"></i>Discutir con IA</button></div>
+            <div class="flex justify-between mt-8"><button onclick="showScreen('screen-process-step2')" class="text-blue-600 font-semibold hover:underline">Anterior</button><button onclick="showScreen('screen-process-step4')" class="bg-amber-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-amber-700">Siguiente</button></div>
+        </div>
+
+        <div id="screen-process-step4" class="screen p-6 md:p-8">
+            <div class="mb-4"><span class="text-sm font-bold text-amber-600">PASO 4 de 5</span><h2 class="text-2xl font-bold text-gray-800">Evalúa los Tipos de Movilidad</h2></div>
+            <p class="mb-4 text-gray-600">No todos los viajes son iguales. Diferenciar entre la "movilidad del cuidado" y la "ocupacional" es clave para diseñar infraestructura que sirva a todas las personas. Estos recursos te ayudarán a entender las diferencias.</p>
+            <div class="mb-6 p-4 bg-amber-50 rounded-lg">
+                <h4 class="font-bold text-amber-900 mb-2">Recursos Clave para este Paso:</h4>
+                <div class="space-y-2">
+                     <a href="https://www.unwomen.org/sites/default/files/Headquarters/Attachments/Sections/Library/Publications/2019/Progress-of-the-worlds-women-2019-2020-es.pdf" target="_blank" class="flex items-center text-sm text-blue-700 hover:underline"><i data-lucide="file-check-2" class="w-4 h-4 mr-2"></i>El Progreso de las Mujeres en el Mundo</a>
+                    <a href="https://movidana.org/wp-content/uploads/2023/01/Manual-de-replicabilidad-urbanismo-tactico-CAF.pdf" target="_blank" class="flex items-center text-sm text-blue-700 hover:underline"><i data-lucide="file-check-2" class="w-4 h-4 mr-2"></i>Manual de Urbanismo Táctico CAF</a>
+                </div>
+            </div>
+            <div class="bg-gray-50 p-4 rounded-lg"><label for="reflexion4" class="font-semibold text-sm block mb-2 flex items-center"><i data-lucide="brain-circuit" class="w-5 h-5 mr-2 text-amber-700"></i>Tu Reflexión:</label><textarea id="reflexion4" rows="4" class="w-full p-2 border rounded-md text-sm" placeholder="¿Cómo afecta la 'movilidad del cuidado' vs. la 'ocupacional' en la planeación de tu entorno?"></textarea><button onclick="openModal('modal4')" class="mt-3 bg-amber-600 text-white text-sm font-bold py-2 px-4 rounded-lg hover:bg-amber-700 transition-colors flex items-center"><i data-lucide="message-circle" class="w-4 h-4 mr-2"></i>Discutir con IA</button></div>
+            <div class="flex justify-between mt-8"><button onclick="showScreen('screen-process-step3')" class="text-blue-600 font-semibold hover:underline">Anterior</button><button onclick="showScreen('screen-process-step5')" class="bg-amber-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-amber-700">Siguiente</button></div>
+        </div>
+
+        <div id="screen-process-step5" class="screen p-6 md:p-8">
+            <div class="mb-4"><span class="text-sm font-bold text-amber-600">PASO 5 de 5</span><h2 class="text-2xl font-bold text-gray-800">Comunica sin Discriminación</h2></div>
+            <p class="mb-4 text-gray-600">Las palabras y las imágenes construyen realidades. El último paso es aprender a comunicar la seguridad vial de una forma que incluya a todos, basándote en el marco normativo.</p>
+            <div class="mb-6 p-4 bg-amber-50 rounded-lg">
+                <h4 class="font-bold text-amber-900 mb-2">Recursos Clave para este Paso:</h4>
+                <div class="space-y-2">
+                    <a href="https://ansv.gov.co/es/agencia/agencia-con-enfoque-diferencial-y-de-genero" target="_blank" class="flex items-center text-sm text-blue-700 hover:underline"><i data-lucide="file-check-2" class="w-4 h-4 mr-2"></i>Enfoque Diferencial y de Género ANSV</a>
+                    <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=34054" target="_blank" class="flex items-center text-sm text-blue-700 hover:underline"><i data-lucide="file-text" class="w-4 h-4 mr-2"></i>Ley 1257 de 2008</a>
+                </div>
+            </div>
+            <div class="bg-gray-50 p-4 rounded-lg"><label for="reflexion5" class="font-semibold text-sm block mb-2 flex items-center"><i data-lucide="brain-circuit" class="w-5 h-5 mr-2 text-amber-700"></i>Tu Reflexión:</label><textarea id="reflexion5" rows="4" class="w-full p-2 border rounded-md text-sm" placeholder="¿Cómo puedes transformar el lenguaje de la seguridad vial para que sea realmente inclusivo?"></textarea><button onclick="openModal('modal5')" class="mt-3 bg-amber-600 text-white text-sm font-bold py-2 px-4 rounded-lg hover:bg-amber-700 transition-colors flex items-center"><i data-lucide="message-circle" class="w-4 h-4 mr-2"></i>Discutir con IA</button></div>
+            <div class="flex justify-between mt-8"><button onclick="showScreen('screen-process-step4')" class="text-blue-600 font-semibold hover:underline">Anterior</button><button onclick="showScreen('screen-conclusion-detail')" class="bg-green-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-green-700">Finalizar Proceso</button></div>
+        </div>
+
+    </div>
+
+    <!-- Modales de IA -->
+    <div id="modal1" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50"><div class="modal-content bg-white rounded-lg shadow-xl p-6 w-full max-w-md transform scale-95"><h3 class="text-lg font-bold text-amber-800 flex items-center"><i data-lucide="sparkles" class="w-5 h-5 mr-2"></i>IA para la Reflexión</h3><p class="text-sm text-gray-500 mb-4">Esta es una guía para profundizar. No es un chat en vivo.</p><p class="mt-4 text-gray-700">¡Excelente punto de partida! Has pensado en los roles de género. Ahora, considera esto: ¿Cómo estos roles no solo definen quién usa qué transporte (ej. mujer en bus, hombre en moto), sino también *cómo* lo usan y los riesgos que asumen? ¿La "valentía" esperada en los hombres se traduce en exceso de velocidad?</p><button onclick="closeModal('modal1')" class="mt-6 bg-gray-200 text-gray-800 font-bold py-2 px-4 rounded-lg w-full hover:bg-gray-300">Cerrar</button></div></div>
+    <div id="modal2" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50"><div class="modal-content bg-white rounded-lg shadow-xl p-6 w-full max-w-md transform scale-95"><h3 class="text-lg font-bold text-amber-800 flex items-center"><i data-lucide="sparkles" class="w-5 h-5 mr-2"></i>IA para la Reflexión</h3><p class="text-sm text-gray-500 mb-4">Esta es una guía para profundizar.</p><p class="mt-4 text-gray-700">Bien observado. Has identificado los comportamientos. Profundicemos: ¿Estos estereotipos solo afectan a los conductores? Piensa en una mujer que debe caminar por una calle mal iluminada para llegar a la parada del bus. ¿Cómo el miedo, un factor de género, se convierte en un riesgo de seguridad vial? ¿Puede el miedo hacer que cruce por lugares peligrosos para acortar camino?</p><button onclick="closeModal('modal2')" class="mt-6 bg-gray-200 text-gray-800 font-bold py-2 px-4 rounded-lg w-full hover:bg-gray-300">Cerrar</button></div></div>
+    <div id="modal3" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50"><div class="modal-content bg-white rounded-lg shadow-xl p-6 w-full max-w-md transform scale-95"><h3 class="text-lg font-bold text-amber-800 flex items-center"><i data-lucide="sparkles" class="w-5 h-5 mr-2"></i>IA para la Reflexión</h3><p class="text-sm text-gray-500 mb-4">Esta es una guía para profundizar.</p><p class="mt-4 text-gray-700">Los datos son reveladores, ¿verdad? Es común ver que los hombres mueren más en siniestros, pero las mujeres son víctimas más frecuentes como peatonas o usuarias de transporte público. ¿Por qué crees que ocurre esta diferencia? ¿Podría estar relacionado con la "exposición al riesgo" según los tipos de movilidad que cada género realiza mayoritariamente?</p><button onclick="closeModal('modal3')" class="mt-6 bg-gray-200 text-gray-800 font-bold py-2 px-4 rounded-lg w-full hover:bg-gray-300">Cerrar</button></div></div>
+    <div id="modal4" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50"><div class="modal-content bg-white rounded-lg shadow-xl p-6 w-full max-w-md transform scale-95"><h3 class="text-lg font-bold text-amber-800 flex items-center"><i data-lucide="sparkles" class="w-5 h-5 mr-2"></i>IA para la Reflexión</h3><p class="text-sm text-gray-500 mb-4">Esta es una guía para profundizar.</p><p class="mt-4 text-gray-700">Esa es una distinción crucial. La movilidad del cuidado (llevar niños al colegio, hacer compras, citas médicas) implica múltiples paradas cortas. La infraestructura actual (vías rápidas, parqueaderos escasos) suele priorizar la movilidad ocupacional (de casa al trabajo). ¿Qué cambios pequeños en la infraestructura de tu barrio podrían facilitar la movilidad del cuidado? Piensa en rampas, tiempos de semáforos, zonas de cargue/descargue.</p><button onclick="closeModal('modal4')" class="mt-6 bg-gray-200 text-gray-800 font-bold py-2 px-4 rounded-lg w-full hover:bg-gray-300">Cerrar</button></div></div>
+    <div id="modal5" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50"><div class="modal-content bg-white rounded-lg shadow-xl p-6 w-full max-w-md transform scale-95"><h3 class="text-lg font-bold text-amber-800 flex items-center"><i data-lucide="sparkles" class="w-5 h-5 mr-2"></i>IA para la Reflexión</h3><p class="text-sm text-gray-500 mb-4">Esta es una guía para profundizar.</p><p class="mt-4 text-gray-700">Transformar el lenguaje es poderoso. En lugar de decir "Atención, conductor", podríamos decir "Quienes conducen, atención". Pero, ¿va más allá de las palabras? Piensa en las imágenes de las campañas de seguridad vial. ¿A quién suelen mostrar como experto o como infractor? ¿Cómo una imagen puede reforzar un estereotipo y cómo podríamos cambiarla para ser más inclusivos?</p><button onclick="closeModal('modal5')" class="mt-6 bg-gray-200 text-gray-800 font-bold py-2 px-4 rounded-lg w-full hover:bg-gray-300">Cerrar</button></div></div>
+
+    <script>
+        lucide.createIcons();
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
+            document.getElementById(screenId)?.classList.add('active');
+            document.getElementById('app-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function openModal(modalId) { 
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0');
+                    modal.querySelector('.modal-content').classList.remove('scale-95');
+                }, 10);
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('opacity-0');
+                modal.querySelector('.modal-content').classList.add('scale-95');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }, 300);
+            }
+        }
+
+        function calculateTotalScore() {
+            let total = 0;
+            const criteria = document.querySelectorAll('.eval-criteria');
+            criteria.forEach(select => {
+                total += parseInt(select.value, 10);
+            });
+            const scoreElement = document.getElementById('current-score');
+            if(scoreElement) {
+                scoreElement.textContent = total;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.classList.add('opacity-0');
+                modal.querySelector('.modal-content').classList.add('scale-95');
+            });
+
+            const criteriaSelects = document.querySelectorAll('.eval-criteria');
+            criteriaSelects.forEach(select => {
+                select.addEventListener('change', calculateTotalScore);
+            });
+            
+            // Initial calculation
+            calculateTotalScore();
+        });
+    </script>
+</body>
+</html>
+
